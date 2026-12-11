@@ -1,0 +1,6 @@
+{
+  "name": "Bliss Spa Pune",
+  "description": "24-hour restorative health spa and bodywork sanctuary at Shop No.8, Pune Nagar Rd, Mundwa-Kharadi Rd, Pune.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
