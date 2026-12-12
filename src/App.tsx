@@ -21,6 +21,7 @@ import {
   TREATMENTS,
   TreatmentCategory,
 } from './data/spaData';
+import {trackSpaEvent} from './lib/gtag';
 
 type CategoryFilter = 'All' | TreatmentCategory;
 
@@ -142,6 +143,10 @@ export default function App() {
     duration?: number,
     timeSlot?: string,
   ) => {
+    trackSpaEvent('reserve_suite_open', {
+      treatment_id: treatmentId ?? 'general',
+      duration_min: duration ?? 0,
+    });
     setDrawerTreatmentId(treatmentId);
     setDrawerDuration(duration);
     setDrawerTimeSlot(timeSlot);
@@ -310,6 +315,7 @@ export default function App() {
                   </button>
                   <a
                     href={SPA_INFO.phoneHref}
+                    onClick={() => trackSpaEvent('phone_call_click', {source: 'hero'})}
                     className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium bg-[#131210] border border-[#2B261D] text-[#F4EFE6] hover:border-[#D4AF37] transition-colors whitespace-nowrap shrink-0 tabular-nums"
                   >
                     <Phone className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
@@ -322,6 +328,7 @@ export default function App() {
                     href={SPA_INFO.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackSpaEvent('directions_click', {source: 'hero'})}
                     className="inline-flex items-center gap-1.5 hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0"
                   >
                     <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
@@ -810,6 +817,7 @@ export default function App() {
                     <dd>
                       <a
                         href={SPA_INFO.phoneHref}
+                        onClick={() => trackSpaEvent('phone_call_click', {source: 'visit_section'})}
                         className="text-[#D4AF37] font-semibold hover:underline underline-offset-4 tabular-nums"
                       >
                         {SPA_INFO.phoneDisplay}
@@ -823,6 +831,7 @@ export default function App() {
                     href={SPA_INFO.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackSpaEvent('directions_click', {source: 'visit_section'})}
                     className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold bg-[#D4AF37] text-[#0A0A09] hover:bg-[#E3C152] transition-colors whitespace-nowrap shrink-0"
                   >
                     <MapPin className="w-4 h-4" aria-hidden="true" />

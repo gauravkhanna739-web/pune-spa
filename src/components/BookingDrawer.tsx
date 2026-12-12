@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {Check, Phone, X} from 'lucide-react';
 import {SPA_INFO, TREATMENTS} from '../data/spaData';
+import {trackSpaEvent} from '../lib/gtag';
 
 export interface SavedBooking {
   id: string;
@@ -170,6 +171,11 @@ export function BookingDrawer({
       createdAt: new Date().toISOString(),
     };
     onCreateBooking(newBooking);
+    trackSpaEvent('booking_request_submitted', {
+      treatment_id: newBooking.treatmentId,
+      duration_min: newBooking.duration,
+      time_slot: newBooking.timeSlot,
+    });
     setLatestBooking(newBooking);
     setViewMode('confirmed');
     setGuestName('');
